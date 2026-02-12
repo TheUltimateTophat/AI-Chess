@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chess Arena</title>
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; background: #08080a; color: #f0f0f0; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+        h1 { color: #00d4ff; text-shadow: 0 0 20px rgba(0,212,255,0.2); margin: 10px 0 30px; font-weight: 800; letter-spacing: -1px; }
+        
+        .setup { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1000px; }
+        .card { background: #111114; padding: 18px; border-radius: 16px; border: 1px solid #222; width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .white-card { border-left: 6px solid #ffffff; }
+        .black-card { border-left: 6px solid #00d4ff; }
+        
+        h2 { margin: 0 0 15px 0; font-size: 0.85rem; text-transform: uppercase; color: #888; letter-spacing: 1.5px; }
+        label { display: block; font-size: 0.7rem; color: #666; margin-top: 12px; margin-bottom: 4px; font-weight: 600; }
+        
+        select, input { width: 100%; padding: 12px; background: #1a1a1e; border: 1px solid #333; color: white; border-radius: 8px; font-size: 0.9rem; transition: 0.2s; box-sizing: border-box; }
+        select:focus, input:focus { outline: none; border-color: #00d4ff; background: #222; }
+
+        #board { width: 480px; max-width: 95vw; margin: 20px 0; border: 10px solid #1a1a1e; border-radius: 12px; }
+        
+        .controls { margin-top: 5px; display: flex; gap: 10px; }
+        button { background: #00d4ff; color: #000; border: none; padding: 16px 45px; font-weight: 800; border-radius: 12px; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        button:hover { transform: scale(1.02); background: #fff; box-shadow: 0 0 25px rgba(0,212,255,0.4); }
+        button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+        #status { font-size: 1.1rem; margin: 15px; color: #00ffaa; font-weight: 500; height: 1.5em; text-align: center; }
+        #console { width: 100%; max-width: 980px; height: 180px; background: #000; color: #00ff66; padding: 15px; font-family: 'JetBrains Mono', monospace; overflow-y: auto; border: 1px solid #222; font-size: 0.8rem; border-radius: 12px; margin-top: 15px; line-height: 1.4; }
+        
+        .log-move { color: #fff; }
+        .log-error { color: #ff5555; }
+        .log-sys { color: #555; }
+        .thinking-tag { color: #777; font-style: italic; font-size: 0.75rem; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>AI Chess Arena</h1>
+    
+    <div class="setup">
+        <!-- Player 1 -->
+        <div class="card white-card">
+            <h2>Player White</h2>
+            <label>API Provider</label>
+            <select id="p1_provider" onchange="updateModels(1)">
+                <option value="openrouter">OpenRouter</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI</option>
+                <option value="groq">Groq</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="hf">HuggingFace</option>
+                <option value="replicate">Replicate</option>
+                <option value="cohere">Cohere</option>
+                <option value="alephalpha">Aleph Alpha</option>
+                <option value="baidu">Baidu</option>
+                <option value="tencent">Tencent</option>
+                <option value="meta">Meta</option>
+                <option value="mistral">Mistral</option>
+                <option value="falcon">Falcon</option>
+                <option value="mpt">MPT</option>
+                <option value="stability">Stability AI</option>
+                <option value="local">Local (localhost)</option>
+                <option value="azure">Azure OpenAI</option>
+            </select>
+            <label>Model Instance</label>
+            <select id="p1_model"></select>
+            <label>Auth Token</label>
+            <input type="password" id="p1_key" placeholder="your-secret-token">
+        </div>
+
+        <!-- Player 2 -->
+        <div class="card black-card">
+            <h2>Player Black</h2>
+            <label>API Provider</label>
+            <select id="p2_provider" onchange="updateModels(2)">
+                <option value="openrouter">OpenRouter</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI</option>
+                <option value="groq">Groq</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="hf">HuggingFace</option>
+                <option value="replicate">Replicate</option>
+                <option value="cohere">Cohere</option>
+                <option value="alephalpha">Aleph Alpha</option>
+                <option value="baidu">Baidu</option>
+                <option value="tencent">Tencent</option>
+                <option value="meta">Meta</option>
+                <option value="mistral">Mistral</option>
+                <option value="falcon">Falcon</option>
+                <option value="mpt">MPT</option>
+                <option value="stability">Stability AI</option>
+                <option value="local">Local (localhost)</option>
+                <option value="azure">Azure OpenAI</option>
+            </select>
+            <label>Model Instance</label>
+            <select id="p2_model"></select>
+            <label>Auth Token</label>
+            <input type="password" id="p2_key" placeholder="your-secret-token">
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="startBtn">START MATCH</button>
+    </div>
+    
+    <div id="status">Ready.</div>
+    <div id="board"></div>
+    <div id="console">Console ready. Click "START MATCH" to begin.</div>
+
+    <script>
+        const modelData = {
+            openrouter: [
+                { id: "deepseek/deepseek-v4", name: "DeepSeek V4" },
+                { id: "openai/gpt-5.3-codex", name: "GPT-5.3 Codex" },
+                { id: "google/gemini-3-pro", name: "Gemini 3 Pro" }
+            ],
+            deepseek: [
+                { id: "deepseek-v4", name: "DeepSeek V4" },
+                { id: "deepseek-reasoner", name: "DeepSeek R1" }
+            ],
+            gemini: [
+                { id: "gemini-3-pro-preview", name: "Gemini 3 Pro" },
+                { id: "gemini-3-flash-preview", name: "Gemini 3 Flash" }
+            ],
+            openai: [
+                { id: "gpt-5.3", name: "GPT-5.3" },
+                { id: "gpt-5.2-preview", name: "GPT-5.2" },
+                { id: "gpt-4o", name: "GPT-4o" }
+            ],
+            groq: [
+                { id: "llama-4-maverick-70b", name: "Llama 4 Maverick (70B)" },
+                { id: "llama-4-scout-8b", name: "Llama 4 Scout (8B)" }
+            ],
+            cohere: [
+                { id: "command-x", name: "Cohere Command X" }
+            ],
+            alephalpha: [
+                { id: "luminous-supreme", name: "Luminous Supreme" }
+            ],
+            baidu: [
+                { id: "ernie-3", name: "ERNIE 3.0" }
+            ],
+            tencent: [
+                { id: "qwen-14", name: "Qwen-14" }
+            ],
+            meta: [
+                { id: "llama-3-70b", name: "Llama 3 (70B)" }
+            ],
+            mistral: [
+                { id: "mistral-large", name: "Mistral Large" }
+            ],
+            falcon: [
+                { id: "falcon-180b", name: "Falcon 180B" }
+            ],
+            mpt: [
+                { id: "mpt-30b", name: "MPT-30B" }
+            ],
+            stability: [
+                { id: "stablelm-tuned", name: "StableLM Tuned" }
+            ],
+            hf: [
+                { id: "bloom", name: "BLOOM" }
+            ],
+            replicate: [
+                { id: "replicate/llama-2", name: "Llama 2 (Replicate)" }
+            ],
+            anthropic: [
+                { id: "claude-2", name: "Claude 2" },
+                { id: "claude-instant", name: "Claude Instant" }
+            ],
+            hummingbird: [
+                { id: "hummingbird-alpha", name: "Hummingbird Alpha" }
+            ],
+            local: [
+                { id: "llama-local", name: "Llama Local (HTTP)" }
+            ],
+            azure: [
+                { id: "azure-gpt-5", name: "Azure GPT-5" }
+            ]
+        };
+
+        function updateModels(p) {
+            const provider = document.getElementById(`p${p}_provider`).value;
+            const modelSelect = document.getElementById(`p${p}_model`);
+            modelSelect.innerHTML = "";
+            (modelData[provider] || []).forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.innerText = m.name;
+                modelSelect.appendChild(opt);
+            });
+        }
+
+        updateModels(1);
+        updateModels(2);
+
+        var board = null;
+        var game = new Chess();
+        var isRunning = false;
+
+        board = Chessboard('board', {
+            position: 'start',
+            pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png'
+        });
+
+        function log(msg, type = 'log') {
+            const con = document.getElementById('console');
+            const div = document.createElement('div');
+            div.className = `log-${type}`;
+            div.innerHTML = `<span class="log-sys">[${new Date().toLocaleTimeString()}]</span> ${msg}`;
+            con.appendChild(div);
+            con.scrollTop = con.scrollHeight;
+        }
+
+        async function fetchMove(provider, model, key, fen, pgn, legalMoves) {
+            const systemPrompt = `You're a chess player — pick ONE move from: ${legalMoves}. Reply ONLY with the SAN move like "Nf3".`;
+            const userPrompt = `FEN: ${fen}\nPGN: ${pgn}\nMove:`;
+            
+            let retries = 0;
+            const maxRetries = 5;
+
+            while (retries <= maxRetries) {
+                try {
+                    let url, headers, body;
+
+                    if (provider === 'openrouter') {
+                        url = "https://openrouter.ai/api/v1/chat/completions";
+                        headers = { 
+                            "Authorization": `Bearer ${key}`, 
+                            "Content-Type": "application/json",
+                            "HTTP-Referer": window.location.href,
+                            "X-Title": "ChessArena2026"
+                        };
+                        body = { model: model, messages: [{role: "system", content: systemPrompt}, {role: "user", content: userPrompt}] };
+                    } else if (provider === 'deepseek') {
+                        url = "https://api.deepseek.com/chat/completions";
+                        headers = { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" };
+                        body = { model: model, messages: [{role: "system", content: systemPrompt}, {role: "user", content: userPrompt}] };
+                    } else if (provider === 'gemini') {
+                        url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+                        headers = { "Content-Type": "application/json" };
+                        body = { contents: [{ parts: [{ text: systemPrompt + "\n" + userPrompt }] }] };
+                    } else {
+                        // OpenAI/Groq Standard
+                        url = provider === 'groq' ? "https://api.groq.com/openai/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
+                        headers = { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" };
+                        body = { model: model, messages: [{role: "system", content: systemPrompt}, {role: "user", content: userPrompt}] };
+                    }
+
+                    // Simple handlers for extra providers (best-effort format)
+                    if (provider === 'anthropic') {
+                        url = "https://api.anthropic.com/v1/complete";
+                        headers = { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" };
+                        body = { model: model, prompt: systemPrompt + "\n" + userPrompt, max_tokens: 64 };
+                    }
+                    if (provider === 'hummingbird') {
+                        url = "https://api.hummingbird.ai/v1/chat";
+                        headers = { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" };
+                        body = { model: model, messages: [{role: "system", content: systemPrompt}, {role: "user", content: userPrompt}] };
+                    }
+                    if (provider === 'local') {
+                        url = "http://localhost:8000/v1/chat";
+                        headers = { "Content-Type": "application/json" };
+                        body = { model: model, messages: [{role: "system", content: systemPrompt}, {role: "user", content: userPrompt}] };
+                    }
+                    if (provider === 'azure') {
+                        url = `https://your-azure-endpoint.openai.azure.com/openai/deployments/${model}/chat/completions?api-version=2024-10-01`;
+                        headers = { "api-key": key, "Content-Type": "application/json" };
+                        body = { messages: [{role: "system", content: systemPrompt}, {role: "user", content: userPrompt}] };
+                    }
+
+                    const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+                    if (res.status === 429) {
+                        const wait = Math.pow(2, retries) * 1000;
+                        log(`Rate limit — backing off ${wait/1000}s...`, "sys");
+                        await new Promise(r => setTimeout(r, wait));
+                        retries++;
+                        continue;
+                    }
+
+                    const data = await res.json();
+                    if (data.error) throw new Error(data.error.message || "Unknown API Error");
+
+                    let raw = "";
+                    let thinking = "";
+
+                    if (provider === 'gemini') {
+                        raw = data.candidates && data.candidates[0] && data.candidates[0].content.parts[0].text ? data.candidates[0].content.parts[0].text : '';
+                    } else if (data.choices && data.choices[0] && data.choices[0].message) {
+                        raw = data.choices[0].message.content || '';
+                        if (data.choices[0].message.reasoning_content) {
+                            thinking = data.choices[0].message.reasoning_content.substring(0, 40) + "...";
+                        }
+                    } else if (data.output_text) {
+                        raw = data.output_text;
+                    } else {
+                        raw = JSON.stringify(data).slice(0,200);
+                    }
+
+                    const move = raw.trim().split(/[\s,]+/).pop().replace(/[.]$/, "").replace(/`/g, "");
+                    return { move, thinking };
+
+                } catch (e) {
+                    log(`API Error: ${e.message}`, "error");
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        async function start() {
+            if (isRunning) { isRunning = false; document.getElementById('startBtn').innerText = "START MATCH"; return; }
+            
+            const k1 = document.getElementById('p1_key').value;
+            const k2 = document.getElementById('p2_key').value;
+            if (!k1 || !k2) { log("Both players require API tokens.", "error"); return; }
+
+            isRunning = true;
+            document.getElementById('startBtn').innerText = "TERMINATE MATCH";
+            game.reset();
+            board.start();
+            log("Match initialized.", "sys");
+
+            while (!game.game_over() && isRunning) {
+                const side = game.turn();
+                const p = side === 'w' ? 1 : 2;
+                const prov = document.getElementById(`p${p}_provider`).value;
+                const mod = document.getElementById(`p${p}_model`).value;
+                const key = side === 'w' ? k1 : k2;
+
+                document.getElementById('status').innerText = `${side === 'w' ? 'White' : 'Black'} (${mod}) calculating...`;
+                
+                const result = await fetchMove(prov, mod, key, game.fen(), game.pgn(), game.moves().join(', '));
+                
+                if (!result || !isRunning) break;
+
+                const attempt = game.move(result.move);
+                if (!attempt) {
+                    log(`Model ${mod} suggested illegal move: ${result.move}. Executing fallback legal move.`, "error");
+                    game.move(game.moves()[0]);
+                }
+
+                board.position(game.fen());
+                let logMsg = `<span class="log-move">${side === 'w' ? 'White' : 'Black'} played ${result.move}</span>`;
+                if (result.thinking) logMsg += `<span class="thinking-tag">[Analysis: ${result.thinking}]</span>`;
+                log(logMsg);
+                
+                await new Promise(r => setTimeout(r, 1500)); 
+            }
+
+            const state = game.in_checkmate() ? "Checkmate." : "Session ended.";
+            document.getElementById('status').innerText = state;
+            isRunning = false;
+            document.getElementById('startBtn').innerText = "START MATCH";
+        }
+
+        document.getElementById('startBtn').addEventListener('click', start);
+    </script>
+</body>
+</html>
