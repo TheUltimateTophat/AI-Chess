@@ -119,72 +119,144 @@
     <script>
         const modelData = {
             openrouter: [
-                { id: "deepseek/deepseek-v4", name: "DeepSeek V4" },
-                { id: "openai/gpt-5.3-codex", name: "GPT-5.3 Codex" },
-                { id: "google/gemini-3-pro", name: "Gemini 3 Pro" }
+                { id: "openai/gpt-5.3", name: "openai/gpt-5.3" },
+                { id: "openai/gpt-4o", name: "openai/gpt-4o" },
+                { id: "google/gemini-3-pro", name: "google/gemini-3-pro" },
+                { id: "mistralai/mistral-large-2601", name: "mistralai/mistral-large-2601" },
+                { id: "mistralai/mistral-small", name: "mistralai/mistral-small" }
             ],
             deepseek: [
-                { id: "deepseek-v4", name: "DeepSeek V4" },
-                { id: "deepseek-reasoner", name: "DeepSeek R1" }
+                { id: "deepseek-v4", name: "deepseek-v4" },
+                { id: "deepseek-reasoner", name: "deepseek-reasoner" },
+                { id: "deepseek-chat", name: "deepseek-chat" },
+                { id: "deepseek-r1", name: "deepseek-r1" },
+                { id: "deepseek-mini", name: "deepseek-mini" }
             ],
             gemini: [
-                { id: "gemini-3-pro-preview", name: "Gemini 3 Pro" },
-                { id: "gemini-3-flash-preview", name: "Gemini 3 Flash" }
+                { id: "gemini-3-pro", name: "gemini-3-pro" },
+                { id: "gemini-3-flash", name: "gemini-3-flash" },
+                { id: "gemini-3-lite", name: "gemini-3-lite" },
+                { id: "gemini-2.5-pro", name: "gemini-2.5-pro" },
+                { id: "gemini-2.5-flashlite", name: "gemini-2.5-flashlite" }
             ],
             openai: [
-                { id: "gpt-5.3", name: "GPT-5.3" },
-                { id: "gpt-5.2-preview", name: "GPT-5.2" },
-                { id: "gpt-4o", name: "GPT-4o" }
+                { id: "gpt-5.3", name: "gpt-5.3" },
+                { id: "gpt-5.2", name: "gpt-5.2" },
+                { id: "gpt-4o", name: "gpt-4o" },
+                { id: "gpt-4-turbo", name: "gpt-4-turbo" },
+                { id: "o3-mini", name: "o3-mini" }
             ],
             groq: [
-                { id: "llama-4-maverick-70b", name: "Llama 4 Maverick (70B)" },
-                { id: "llama-4-scout-8b", name: "Llama 4 Scout (8B)" }
+                { id: "llama-4-maverick-70b", name: "llama-4-maverick-70b" },
+                { id: "llama-4-scout-8b", name: "llama-4-scout-8b" },
+                { id: "groq-llama-4-70b", name: "groq-llama-4-70b" },
+                { id: "groq-mini", name: "groq-mini" },
+                { id: "groq-reasoner", name: "groq-reasoner" }
             ],
             cohere: [
-                { id: "command-x", name: "Cohere Command X" }
+                { id: "command-xlarge-nightly", name: "command-xlarge-nightly" },
+                { id: "command-x", name: "command-x" },
+                { id: "command-medium", name: "command-medium" },
+                { id: "cohere-instant", name: "cohere-instant" },
+                { id: "cohere-chat", name: "cohere-chat" }
             ],
             alephalpha: [
-                { id: "luminous-supreme", name: "Luminous Supreme" }
+                { id: "luminous-supreme", name: "luminous-supreme" },
+                { id: "luminous-extended", name: "luminous-extended" },
+                { id: "luminous-mini", name: "luminous-mini" },
+                { id: "aleph-alpha-chat", name: "aleph-alpha-chat" },
+                { id: "luminous-instant", name: "luminous-instant" }
             ],
             baidu: [
-                { id: "ernie-3", name: "ERNIE 3.0" }
+                { id: "ernie-3.0", name: "ernie-3.0" },
+                { id: "wenxin-2", name: "wenxin-2" },
+                { id: "wenxin-chat", name: "wenxin-chat" },
+                { id: "ernie-3-lite", name: "ernie-3-lite" },
+                { id: "ernie-code", name: "ernie-code" }
             ],
             tencent: [
-                { id: "qwen-14", name: "Qwen-14" }
+                { id: "qwen-14", name: "qwen-14" },
+                { id: "spark-7b", name: "spark-7b" },
+                { id: "tencent-chat", name: "tencent-chat" },
+                { id: "qwen-7", name: "qwen-7" },
+                { id: "spark-lite", name: "spark-lite" }
             ],
             meta: [
-                { id: "llama-3-70b", name: "Llama 3 (70B)" }
+                { id: "llama-3-70b", name: "llama-3-70b" },
+                { id: "llama-3-34b", name: "llama-3-34b" },
+                { id: "llama-2-70b", name: "llama-2-70b" },
+                { id: "llama-2-13b", name: "llama-2-13b" },
+                { id: "llama-mini", name: "llama-mini" }
             ],
             mistral: [
-                { id: "mistral-large", name: "Mistral Large" }
+                { id: "mistral-large", name: "mistral-large" },
+                { id: "mistral-small", name: "mistral-small" },
+                { id: "mistral-instruct", name: "mistral-instruct" },
+                { id: "mistral-chat", name: "mistral-chat" },
+                { id: "mistral-lite", name: "mistral-lite" }
             ],
             falcon: [
-                { id: "falcon-180b", name: "Falcon 180B" }
+                { id: "falcon-180b", name: "falcon-180b" },
+                { id: "falcon-40b", name: "falcon-40b" },
+                { id: "falcon-instruct", name: "falcon-instruct" },
+                { id: "falcon-chat", name: "falcon-chat" },
+                { id: "falcon-lite", name: "falcon-lite" }
             ],
             mpt: [
-                { id: "mpt-30b", name: "MPT-30B" }
+                { id: "mpt-30b", name: "mpt-30b" },
+                { id: "mpt-7b", name: "mpt-7b" },
+                { id: "mpt-instruct", name: "mpt-instruct" },
+                { id: "mpt-chat", name: "mpt-chat" },
+                { id: "mpt-lite", name: "mpt-lite" }
             ],
             stability: [
-                { id: "stablelm-tuned", name: "StableLM Tuned" }
+                { id: "stablelm-tuned", name: "stablelm-tuned" },
+                { id: "stablelm-medium", name: "stablelm-medium" },
+                { id: "stablelm-lite", name: "stablelm-lite" },
+                { id: "stablelm-chat", name: "stablelm-chat" },
+                { id: "stablelm-code", name: "stablelm-code" }
             ],
             hf: [
-                { id: "bloom", name: "BLOOM" }
+                { id: "bloom", name: "bloom" },
+                { id: "gpt-neox", name: "gpt-neox" },
+                { id: "opt-175b", name: "opt-175b" },
+                { id: "bloomz", name: "bloomz" },
+                { id: "llama-2-70b", name: "llama-2-70b" }
             ],
             replicate: [
-                { id: "replicate/llama-2", name: "Llama 2 (Replicate)" }
+                { id: "replicate/llama-2", name: "replicate/llama-2" },
+                { id: "replicate/gpt4all", name: "replicate/gpt4all" },
+                { id: "replicate/llama-3", name: "replicate/llama-3" },
+                { id: "replicate/stablelm", name: "replicate/stablelm" },
+                { id: "replicate/fastchat", name: "replicate/fastchat" }
             ],
             anthropic: [
-                { id: "claude-2", name: "Claude 2" },
-                { id: "claude-instant", name: "Claude Instant" }
+                { id: "claude-3", name: "claude-3" },
+                { id: "claude-2", name: "claude-2" },
+                { id: "claude-instant", name: "claude-instant" },
+                { id: "claude-instruct", name: "claude-instruct" },
+                { id: "claude-chat", name: "claude-chat" }
             ],
             hummingbird: [
-                { id: "hummingbird-alpha", name: "Hummingbird Alpha" }
+                { id: "hummingbird-alpha", name: "hummingbird-alpha" },
+                { id: "hummingbird-lite", name: "hummingbird-lite" },
+                { id: "hummingbird-chat", name: "hummingbird-chat" },
+                { id: "hummingbird-instruct", name: "hummingbird-instruct" },
+                { id: "hummingbird-mini", name: "hummingbird-mini" }
             ],
             local: [
-                { id: "llama-local", name: "Llama Local (HTTP)" }
+                { id: "llama-local", name: "llama-local" },
+                { id: "ggml-llama2-13b", name: "ggml-llama2-13b" },
+                { id: "ggml-llama2-70b", name: "ggml-llama2-70b" },
+                { id: "local-chat", name: "local-chat" },
+                { id: "local-instruct", name: "local-instruct" }
             ],
             azure: [
-                { id: "azure-gpt-5", name: "Azure GPT-5" }
+                { id: "azure-gpt-5", name: "azure-gpt-5" },
+                { id: "deployment-gpt-4o", name: "deployment-gpt-4o" },
+                { id: "azure-gpt-4-turbo", name: "azure-gpt-4-turbo" },
+                { id: "azure-oai-3", name: "azure-oai-3" },
+                { id: "azure-chat", name: "azure-chat" }
             ]
         };
 
